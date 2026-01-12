@@ -20,7 +20,7 @@ from __future__ import absolute_import
 from __future__ import print_function
 from __future__ import unicode_literals
 
-from six import with_metaclass
+
 
 from hwp5.binmodel._shared import RecordModel
 from hwp5.tagids import HWPTAG_PARA_CHAR_SHAPE
@@ -44,7 +44,7 @@ class ParaCharShape(RecordModel):
     attributes = staticmethod(attributes)
 
 
-class ParaCharShapeList(with_metaclass(ArrayType, list)):
+class ParaCharShapeList(list, metaclass=ArrayType):
 
     itemtype = ARRAY(UINT16, 2)
 

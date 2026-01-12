@@ -20,7 +20,7 @@ from __future__ import absolute_import
 from __future__ import print_function
 from __future__ import unicode_literals
 
-from six import with_metaclass
+
 
 from hwp5.binmodel._shared import RecordModelType
 from hwp5.binmodel._shared import RecordModel
@@ -41,7 +41,7 @@ class ControlDataType(RecordModelType):
         return cls
 
 
-class ControlData(with_metaclass(ControlDataType, RecordModel)):
+class ControlData(RecordModel, metaclass=ControlDataType):
     ''' 4.2.8. 컨트롤 임의의 데이터 '''
 
     tagid = HWPTAG_CTRL_DATA

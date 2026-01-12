@@ -22,7 +22,7 @@ from __future__ import unicode_literals
 
 import logging
 
-from six import with_metaclass
+
 
 from hwp5.dataio import StructType
 from hwp5.dataio import Struct
@@ -57,7 +57,7 @@ class RecordModelType(StructType):
         return cls
 
 
-class RecordModel(with_metaclass(RecordModelType, object)):
+class RecordModel(object, metaclass=RecordModelType):
     pass
 
 
@@ -65,7 +65,7 @@ class BinStorageId(UINT16):
     pass
 
 
-class COLORREF(with_metaclass(PrimitiveType, int)):
+class COLORREF(int, metaclass=PrimitiveType):
     binfmt = INT32.binfmt
     never_instantiate = False
 

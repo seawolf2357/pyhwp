@@ -20,7 +20,7 @@ from __future__ import absolute_import
 from __future__ import print_function
 from __future__ import unicode_literals
 
-from six import with_metaclass
+
 
 from hwp5.binmodel._shared import RecordModel
 from hwp5.tagids import HWPTAG_PARA_LINE_SEG
@@ -70,7 +70,7 @@ class ParaLineSeg(RecordModel):
     attributes = classmethod(attributes)
 
 
-class ParaLineSegList(with_metaclass(ArrayType, list)):
+class ParaLineSegList(list, metaclass=ArrayType):
 
     itemtype = LineSeg
 

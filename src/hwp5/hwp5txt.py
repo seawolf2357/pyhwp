@@ -41,10 +41,7 @@ logger = logging.getLogger(__name__)
 locale_dir = os.path.join(os.path.dirname(__file__), 'locale')
 locale_dir = os.path.abspath(locale_dir)
 t = gettext.translation('hwp5txt', locale_dir, fallback=True)
-if PY3:
-    _ = t.gettext
-else:
-    _ = t.ugettext
+_ = t.gettext
 
 
 RESOURCE_PATH_XSL_TEXT = 'xsl/plaintext.xsl'

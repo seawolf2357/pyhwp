@@ -1,7 +1,5 @@
 # -*- coding: utf-8 -*-
-from __future__ import absolute_import
-from __future__ import print_function
-from __future__ import unicode_literals
+
 from io import BytesIO
 from unittest import TestCase
 import binascii
@@ -52,10 +50,7 @@ from . import test_recordstream
 from .fixtures import get_fixture_path
 
 
-PY3 = sys.version_info.major == 3
-if PY3:
-    basestring = str
-    unichr = chr
+
 
 
 def TestContext(**ctx):

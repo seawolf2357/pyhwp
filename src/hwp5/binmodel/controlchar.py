@@ -22,7 +22,7 @@ from __future__ import unicode_literals
 import re
 import sys
 
-from six import with_metaclass
+
 
 from hwp5.dataio import PrimitiveType
 from hwp5.dataio import UINT32
@@ -35,7 +35,7 @@ if PY3:
     unichr = chr
 
 
-class CHID(with_metaclass(PrimitiveType, str)):
+class CHID(str, metaclass=PrimitiveType):
 
     fixed_size = 4
 

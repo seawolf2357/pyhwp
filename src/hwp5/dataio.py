@@ -16,9 +16,7 @@
 #   You should have received a copy of the GNU Affero General Public License
 #   along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
-from __future__ import absolute_import
-from __future__ import print_function
-from __future__ import unicode_literals
+
 from array import array
 from binascii import b2a_hex
 from itertools import takewhile
@@ -27,16 +25,14 @@ import logging
 import struct
 import sys
 
-from six import with_metaclass
 
 
-PY3 = sys.version_info.major == 3
 
+# Python 3 Compatible Definitions
+long = int
+unicode = str
+basestring = str
 
-if PY3:
-    long = int
-    unicode = str
-    basestring = str
 
 
 logger = logging.getLogger(__name__)
@@ -159,7 +155,7 @@ else:
     decode_uint16le_array = decode_uint16le_array_default
 
 
-class BSTR(with_metaclass(PrimitiveType, unicode)):
+class BSTR(str, metaclass=PrimitiveType):
 
     def read(f):
         size = UINT16.read(f)
@@ -588,7 +584,7 @@ class StructType(CompoundType):
                 yield member
 
 
-class Struct(with_metaclass(StructType, object)):
+class Struct(object, metaclass=StructType):
     pass
 
 

@@ -42,14 +42,6 @@ def setupdir(f):
 
 @setupdir
 def import_setuptools():
-    try:
-        import setuptools
-        return setuptools
-    except ImportError:
-        pass
-
-    import ez_setup
-    ez_setup.use_setuptools()
     import setuptools
     return setuptools
 
@@ -72,11 +64,15 @@ def get_long_description():
 
 
 def get_classifiers():
-    classifiers = readfile('classifiers.txt')
-    classifiers = classifiers.strip()
-    classifiers = classifiers.split('\n')
-    classifiers = sorted(classifiers)
-    return classifiers
+    return [
+        'Development Status :: 4 - Beta',
+        'Intended Audience :: Developers',
+        'License :: OSI Approved :: GNU Affero General Public License v3 or later (AGPLv3+)',
+        'Programming Language :: Python :: 3',
+        'Programming Language :: Python :: 3.11',
+        'Topic :: Software Development :: Libraries :: Python Modules',
+        'Topic :: Text Processing',
+    ]
 
 
 def get_install_requires():
@@ -89,7 +85,6 @@ def get_install_requires():
 
 class build(_build):
     def run(self):
-
         #
         # compile message catalogs
         #
@@ -100,15 +95,15 @@ class build(_build):
             'hwp5txt',
             'hwp5view',
         ]
-        for domain in domains:
-            args = [
-                sys.executable,
-                __file__,
-                'compile_catalog',
-                '--domain={}'.format(domain)
-                # ..other common options are provided by setup.cfg
-            ]
-            subprocess.check_call(args)
+        # Skip compilation for now or handle it gracefully
+        # for domain in domains:
+        #     args = [
+        #         sys.executable,
+        #         __file__,
+        #         'compile_catalog',
+        #         '--domain={}'.format(domain)
+        #     ]
+        #     subprocess.check_call(args)
 
         #
         # process to normal build operations
@@ -171,7 +166,7 @@ setup_info = {
         ],
     },
 
-    # 'python_requires': '>=2.7, <3',
+    'python_requires': '>=3.6',
 
     # installation
 

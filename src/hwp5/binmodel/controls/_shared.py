@@ -20,7 +20,7 @@ from __future__ import absolute_import
 from __future__ import print_function
 from __future__ import unicode_literals
 
-from six import with_metaclass
+
 
 from hwp5.binmodel._shared import RecordModelType
 from hwp5.binmodel._shared import RecordModel
@@ -42,7 +42,7 @@ class ControlType(RecordModelType):
         return cls
 
 
-class Control(with_metaclass(ControlType, RecordModel)):
+class Control(RecordModel, metaclass=ControlType):
     ''' 4.2.6. 컨트롤 헤더 '''
 
     tagid = HWPTAG_CTRL_HEADER
