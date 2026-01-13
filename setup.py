@@ -148,6 +148,7 @@ setup_info = {
         'hwp5.proc',
         'hwp5.storage',
         'hwp5.transforms',
+        'pyhwp',
     ],
     # do not use '.'; just omit to specify setup.py directory
     'package_dir': {
@@ -174,6 +175,7 @@ setup_info = {
 
     'entry_points': {
         'console_scripts': [
+            'hwp2html=pyhwp.html_converter:main',
             'hwp5spec=hwp5.binspec:main',
             'hwp5proc=hwp5.hwp5proc:main',
             'hwp5odt=hwp5.hwp5odt:main',
