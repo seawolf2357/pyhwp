@@ -115,7 +115,7 @@ setup_info = {
 
     # basic information
 
-    'name': 'pyhwp',
+    'name': 'pyhwp2',
     'version': get_version(),
     'description': 'hwp file format parser',
     'long_description': get_long_description(),
