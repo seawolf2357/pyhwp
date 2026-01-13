@@ -55,7 +55,34 @@ class HwpToHtmlConverter:
 
 
 def main():
-    pass
+    import argparse
+    import sys
+
+    parser = argparse.ArgumentParser(description='Convert HWP file to HTML with CSS and images.')
+    parser.add_argument('input', help='Input HWP file')
+    parser.add_argument('--output', '-o', help='Output HTML file path (default: input_filename.html)')
+
+    args = parser.parse_args()
+
+    input_file = args.input
+    if args.output:
+        output_file = args.output
+    else:
+        base_name = os.path.splitext(input_file)[0]
+        output_file = base_name + '.html'
+
+    try:
+        converter = HwpToHtmlConverter(input_file)
+        print(f"Converting '{input_file}' to '{output_file}'...")
+        converter.convert(output_file)
+        print("Conversion successful!")
+        print(f"Generated files:")
+        print(f" - HTML: {output_file}")
+        print(f" - CSS:  {os.path.join(os.path.dirname(os.path.abspath(output_file)), 'styles.css')}")
+        print(f" - Data: {os.path.join(os.path.dirname(os.path.abspath(output_file)), 'bindata')}")
+    except Exception as e:
+        print(f"Error: {e}", file=sys.stderr)
+        sys.exit(1)
 
 if __name__ == '__main__':
     main()

@@ -65,6 +65,32 @@ except Exception as e:
     print(f"변환 실패: {e}")
 ```
 
+## 🖥️ 커맨드라인 사용법 (CLI Usage)
+
+파이썬 코드를 작성하지 않고도 터미널(CMD, PowerShell, Bash)에서 바로 변환할 수 있습니다.
+
+### 1. Python 모듈로 실행
+`pip install pyhwp2` 후 다음과 같이 실행하세요.
+
+```bash
+# 기본 사용법 (파일명.html로 자동 저장)
+python -m pyhwp.html_converter 문서.hwp
+
+# 출력 파일명 지정
+python -m pyhwp.html_converter 문서.hwp -o 결과물.html
+```
+
+### 2. 단독 실행 파일 (.exe) 사용 (Windows)
+Python 설치가 없는 환경에서도 `hwp2html.exe` 파일 하나만 있으면 됩니다. (`dist/` 폴더 확인)
+
+```bash
+# 그냥 드래그 앤 드롭 하거나 터미널에서 실행
+hwp2html.exe 문서.hwp
+
+# 옵션 사용
+hwp2html.exe 문서.hwp -o 결과/보고서.html
+```
+
 ## 🤖 AI 에이전트 활용 (MCP & Automation)
 
 이 라이브러리는 **MCP (Model Context Protocol)** 서버나 **Cursor**, **안티그래피티(Antigravity)** 같은 AI 코딩 에이전트 내에서 HWP 처리 도구로 활용할 수 있습니다. 
