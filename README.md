@@ -80,6 +80,24 @@ python -m pyhwp.html_converter 문서.hwp
 python -m pyhwp.html_converter 문서.hwp -o 결과물.html
 ```
 
+### 3. 단일 HTML 파일로 변환 (CSS와 이미지 포함)
+기본적으로 HWP를 HTML로 변환하면 HTML 파일, CSS 파일, 그리고 이미지 폴더(bindata)가 각각 생성됩니다. 
+하지만 `--embed-image` 옵션을 사용하면 **모든 CSS와 이미지를 하나의 HTML 파일에 통합**하여 관리가 훨씬 쉬워집니다.
+
+```bash
+# hwp5html 명령어 사용 (단일 파일 생성)
+python -m hwp5.hwp5html --embed-image 문서.hwp --output 단일파일.html
+
+# 또는 hwp2html 명령어 사용 (설치된 경우)
+hwp5html --embed-image 문서.hwp --output 단일파일.html
+```
+
+이 방법은 다음과 같은 경우에 특히 유용합니다:
+- 이메일로 HTML 파일을 첨부할 때
+- 웹 서버 없이 로컬에서 HTML을 열어볼 때
+- AI 모델에 단일 파일로 전달할 때
+```
+
 ### 2. 단독 실행 파일 (.exe) 사용 (Windows)
 Python 설치가 없는 환경에서도 `hwp2html.exe` 파일 하나만 있으면 됩니다. (`dist/` 폴더 확인)
 
